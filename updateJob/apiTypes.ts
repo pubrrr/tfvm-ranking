@@ -71,3 +71,13 @@ export const matchesSchema = z.array(
         entries: z.array(matchEntrySchema),
     }),
 )
+
+/** Entries of a group: individual players in the qualification group, teams (with nested player entries) in KO groups. */
+export const groupEntriesSchema = z.array(
+    z.looseObject({
+        id: z.string(),
+        name: z.string(),
+        entries: z.array(z.looseObject({ id: z.string(), name: z.string() })).optional(),
+        players: z.array(z.looseObject({ id: z.string(), name: z.string() })).optional(),
+    }),
+)

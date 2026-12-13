@@ -32,6 +32,14 @@ export interface RawMatch {
     [key: string]: unknown
 }
 
+/** An entry of a group: an individual player in the qualification group, a team (with nested player entries) in KO groups. */
+export interface GroupEntry {
+    id: string
+    name: string
+    entries?: { id: string; name: string }[]
+    players?: { id: string; name: string }[]
+}
+
 export interface TournamentResult {
     id: string
     name: string

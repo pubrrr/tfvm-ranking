@@ -1,5 +1,11 @@
 import type { z } from 'zod'
-import { matchesSchema, standingsSchema, tournamentDetailSchema, tournamentsResponseSchema } from './apiTypes.ts'
+import {
+    groupEntriesSchema,
+    matchesSchema,
+    standingsSchema,
+    tournamentDetailSchema,
+    tournamentsResponseSchema,
+} from './apiTypes.ts'
 
 const API_URL = 'https://api.tournament.io/v1/public'
 
@@ -45,4 +51,8 @@ export async function getStandings(tournamentId: string, groupId: string) {
 
 export async function getMatches(tournamentId: string, groupId: string) {
     return fetchParsed(`/tournaments/${tournamentId}/groups/${groupId}/matches`, matchesSchema)
+}
+
+export async function getGroupEntries(tournamentId: string, groupId: string) {
+    return fetchParsed(`/tournaments/${tournamentId}/group/${groupId}/entries`, groupEntriesSchema)
 }

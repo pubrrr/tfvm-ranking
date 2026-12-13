@@ -1,5 +1,5 @@
-import { getMatches, getStandings, getTournamentDetails } from './api.ts'
-import type { QualificationStanding, RawMatch, Standing, TournamentResult } from './resultType.ts'
+import { getGroupEntries, getMatches, getStandings, getTournamentDetails } from './api.ts'
+import type { GroupEntry, QualificationStanding, RawMatch, Standing, TournamentResult } from './resultType.ts'
 
 const MONSTER_DYP = 'monster_dyp'
 const ELIMINATION = 'elimination'
@@ -27,7 +27,11 @@ export async function fetchTournamentResult(id: string, name: string, date: stri
     // Usually there is a single KO group whose standings hold the final ranking (rank 1..N for
     // every player). If the tournament has several brackets, take the largest one and warn.
     const groupStandings = await Promise.all(
-        eliminationGroups.map(async (group) => ({ group, standings: await getStandings(id, group.id) })),
+        eliminationGroups.map(async (group) => ({
+            group,
+            standings: await getStandings(id, group.id),
+            entries: await getGroupEntries(id, group.id),
+        })),
     )
     const finalGroupStandings =
         eliminationGroups.length === 1
@@ -40,12 +44,6 @@ export async function fetchTournamentResult(id: string, name: string, date: stri
             `  Warning: ${eliminationGroups.length} elimination groups, using group "${finalGroupStandings.group.name}" for the final ranking.`,
         )
     }
-
-    const standings: Standing[] = finalGroupStandings.standings.map((entry, index) => ({
-        entryId: entry.entry.id,
-        name: entry.entry.name.trim(),
-        rank: entry.rank ?? index + 1,
-    }))
 
     const qualificationStandings: QualificationStanding[] = (await getStandings(id, qualificationGroup.id)).map(
         (entry) => ({
@@ -74,6 +72,15 @@ export async function fetchTournamentResult(id: string, name: string, date: stri
         ),
     ]
 
+    const standings: Standing[] = explodeTeamStandings(
+        finalGroupStandings.standings.map((entry, index) => ({
+            entryId: entry.entry.id,
+            name: entry.entry.name.trim(),
+            rank: entry.rank ?? index + 1,
+        })),
+        finalGroupStandings.entries,
+    )
+
     return {
         id,
         name: name.trim(),
@@ -82,4 +89,27 @@ export async function fetchTournamentResult(id: string, name: string, date: stri
         qualificationStandings,
         matches,
     }
+}
+
+/**
+ * KO standings rank teams ("A / B"), but the ranking must list individual players. Explodes each
+ * team standing into its players (resolved from the KO group's entries, which carry the nested
+ * player entries), giving every player the team's rank. Standings without team info stay as-is.
+ */
+export function explodeTeamStandings(teamStandings: Standing[], groupEntries: GroupEntry[]): Standing[] {
+    const playersByTeam = new Map<string, { id: string; name: string }[]>()
+    for (const entry of groupEntries) {
+        const players = entry.entries ?? entry.players
+        if (players && players.length > 0) {
+            playersByTeam.set(entry.id, players)
+        }
+    }
+
+    return teamStandings.flatMap((standing) => {
+        const players = playersByTeam.get(standing.entryId)
+        if (!players) {
+            return [standing]
+        }
+        return players.map((player) => ({ entryId: player.id, name: player.name.trim(), rank: standing.rank }))
+    })
 }

@@ -113,8 +113,14 @@ verified working; do not trust doc-page URLs over these.
   (`FINALS-1-1` final, `FINALS-1-2`, `FINALS-1-4`, `THIRD_PLACE`; the trailing number = match
   count in that round), bye matches included, `stageId`, `groupId`.
 - `GET /tournaments/:id/entries` — entries with stable local-DB IDs (e.g. `00-2547`).
+- `GET /tournaments/:id/group/:groupId/entries` — qualification group: individual players. KO group: teams with nested player entries
+  (`entries[]`), used to explode team standings into individual players.
 
 Quirks found in the spike:
+
+- **KO standings rank teams**: the elimination group standings list teams ("A / B"), not players.
+  The update job explodes each team standing into its players (resolved from the matches' nested
+  team `entries`), giving every player the team's rank.
 
 - **Date quirk**: `date` is stored as UTC but represents local midnight, e.g.
   `2026-12-06T23:00:00.000Z` = Monday 07.12.2026 00:00 CET. Monday check must shift for
