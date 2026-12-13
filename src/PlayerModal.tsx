@@ -17,9 +17,6 @@ export const PlayerModal: FC<PlayerModalProps> = ({ player, onClose }) => {
                         <p className="text-base-content/70 mb-4 text-sm">
                             {player.points} Punkte · {player.participationCount} Teilnahmen · ⌀{' '}
                             {formatAverage(player.average)}
-                            {player.qualifiesForFinal && (
-                                <span className="badge badge-primary badge-sm ml-2 align-middle">TOP 20</span>
-                            )}
                         </p>
                         <table className="table-sm table">
                             <thead>

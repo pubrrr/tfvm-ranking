@@ -78,17 +78,7 @@ export const RankingTable: FC<RankingTableProps> = ({ tournaments, filter, onSel
                             onClick={() => onSelectPlayer(player)}
                         >
                             <td className="text-right font-bold">{player.rank}</td>
-                            <td className="text-left">
-                                {player.name}
-                                {player.qualifiesForFinal && (
-                                    <span
-                                        className="badge badge-primary badge-sm ml-2 align-middle"
-                                        title="Qualifiziert für das Saisonfinale"
-                                    >
-                                        TOP 20
-                                    </span>
-                                )}
-                            </td>
+                            <td className="text-left">{player.name}</td>
                             <td className="text-right">{player.points}</td>
                             <td className="text-right">{player.participationCount}</td>
                             <td className="text-right">{formatAverage(player.average)}</td>
