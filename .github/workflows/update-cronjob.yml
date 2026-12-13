@@ -1,8 +1,5 @@
 name: Update Ranking Data
 
-# TODO(user): add the Kickertool API token as an "API_TOKEN" repository secret
-# (Settings → Secrets and variables → Actions). It is write-capable — never expose it to the client.
-
 on:
   schedule:
     - cron: '0 4 * * *' # 04:00 UTC daily
