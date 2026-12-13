@@ -26,7 +26,7 @@ export const App: FC = () => {
                     <>
                         <div className="mb-4 flex gap-2">
                             <select
-                                className="select w-28 shrink-0"
+                                className="select w-32 shrink-0"
                                 value={season}
                                 onChange={(event) => setSeason(event.target.value)}
                                 aria-label="Saison wählen"
