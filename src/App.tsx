@@ -1,6 +1,7 @@
 import { type FC, Suspense, use, useState } from 'react'
 import { availableSeasons, loadSeason } from './data.ts'
 import { PlayerModal } from './PlayerModal.tsx'
+import { PointsModal } from './PointsModal.tsx'
 import { RankingTable } from './RankingTable.tsx'
 import type { RankedPlayer } from './ranking/ranking.ts'
 import { ThemeToggle } from './ThemeToggle.tsx'
@@ -11,12 +12,23 @@ export const App: FC = () => {
     const [season, setSeason] = useState<string | null>(seasons[0] ?? null)
     const [filter, setFilter] = useState('')
     const [selectedPlayer, setSelectedPlayer] = useState<RankedPlayer | null>(null)
+    const [showPoints, setShowPoints] = useState(false)
 
     return (
         <div className="mx-auto max-w-2xl p-4">
             <div className="flex items-center justify-between">
                 <h1 className="text-xl font-bold">TFVM Rangliste</h1>
-                <ThemeToggle />
+                <div className="flex items-center">
+                    <button
+                        type="button"
+                        className="btn btn-ghost btn-circle"
+                        onClick={() => setShowPoints(true)}
+                        aria-label="So funktioniert die Rangliste"
+                    >
+                        <span className="icon-[mdi--information-outline] size-6" />
+                    </button>
+                    <ThemeToggle />
+                </div>
             </div>
 
             {seasons.length === 0 ? (
@@ -65,16 +77,12 @@ export const App: FC = () => {
             )}
 
             <PlayerModal player={selectedPlayer} onClose={() => setSelectedPlayer(null)} />
+            <PointsModal open={showPoints} onClose={() => setShowPoints(false)} />
 
             <footer className="text-base-content/60 border-base-300 mt-8 border-t pt-4 text-sm">
                 <p>
                     Alte Saisons (bis 2026):{' '}
-                    <a
-                        className="link"
-                        href="http://kickerstudio.de/base/de/rangliste/tfvm-dyp/07122026/a2700/c6415"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
+                    <a className="link" href="http://kickerstudio.de/" target="_blank" rel="noreferrer">
                         Kickerstudio
                     </a>
                 </p>
