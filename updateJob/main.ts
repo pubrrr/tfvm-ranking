@@ -57,6 +57,6 @@ function writeSeasonFile(seasonName: string, results: TournamentResult[]): void 
     }
 
     const seasonFile: SeasonFile = { updated, tournaments: results }
-    fs.writeFileSync(file, `${JSON.stringify(seasonFile, null, 2)}\n`)
+    fs.writeFileSync(file, `${JSON.stringify(seasonFile)}\n`)
     console.log(`Season ${seasonName}: wrote ${file}.`)
 }

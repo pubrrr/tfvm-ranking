@@ -8,7 +8,7 @@
         "build": "tsc -b && vite build",
         "preview": "vite preview",
         "test": "vitest run",
-        "update": "node updateJob/main.ts",
+        "update": "node --env-file-if-exists=.env updateJob/main.ts",
         "format": "eslint . --fix && prettier --write \"./**/*.{ts,tsx,json,md,mjs,cjs,js}\"",
         "check-format": "prettier --check \"**/*.{ts,tsx,json,md,mjs,cjs,js}\"",
         "check-types": "tsc --noEmit",

@@ -10,7 +10,7 @@ Static TFVM DYP ranking site: Kickertool V3 API → update job → committed JSO
 
 ## Gotchas
 
-- The `token` file at the repo root holds a write-capable Kickertool API token. Never commit, never log, never send it anywhere but the API. Local run: `API_TOKEN=$(cat token) npm run update`.
+- The `.env` file at the repo root holds the Kickertool API token as `API_TOKEN=<token>`. Local run: `npm run update`.
 - Kickertool stores tournament `date` as UTC although it means Berlin local midnight. Always go through `updateJob/dateFilter.ts`; never parse the raw value.
 - Season windows live in `updateJob/seasons.ts` — one PR per season. A tournament counts iff: finished + Monday (Berlin) + date within `[startDate, finalDate)`.
 - Site reads seasons via `import.meta.glob('../public/*.json')` in `src/data.ts` — a season appears only after its JSON is committed and deployed.
