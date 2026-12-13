@@ -119,8 +119,12 @@ verified working; do not trust doc-page URLs over these.
 Quirks found in the spike:
 
 - **KO standings rank teams**: the elimination group standings list teams ("A / B"), not players.
-  The update job explodes each team standing into its players (resolved from the matches' nested
-  team `entries`), giving every player the team's rank.
+  The update job explodes each team standing into its players (resolved via the group entries
+  endpoint), giving every player the team's rank.
+- **KO standings don't cover everyone**: with an odd player count, players eliminated before the KO
+  stage are missing from the KO standings (e.g. 9 qualification players, 8 in the KO). The update
+  job appends them with the next free rank, ordered by their position in the qualification
+  standings (closest available approximation of their relative placement).
 
 - **Date quirk**: `date` is stored as UTC but represents local midnight, e.g.
   `2026-12-06T23:00:00.000Z` = Monday 07.12.2026 00:00 CET. Monday check must shift for
